@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" id="many">
+  {% csrf_token %}
+  <table>{{ form.as_table }}
+    <tr><th><label for="photos">Photos (up to 20):</label></th>
+        <td><input type="file" id="photos" name="photos" accept="image/*" multiple required>
+            <p>The file name becomes the item name.</p></td></tr>
+  </table>
+  <p><input type="submit" value="Add to shop" class="default"></p>
+</form>
+<script src="{% static 'shop/resize.js' %}"></script>
+{% endblock %}
